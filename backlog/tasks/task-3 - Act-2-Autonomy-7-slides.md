@@ -1,10 +1,11 @@
 ---
 id: TASK-3
 title: 'Act 2: Autonomy (7 slides)'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-02-28 15:38'
-updated_date: '2026-02-28 15:44'
+updated_date: '2026-02-28 16:02'
 labels: []
 dependencies:
   - TASK-2
@@ -18,14 +19,14 @@ dependencies:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Слайд-разделитель Акт 2 с заголовком, визуально отличается от контентных
-- [ ] #2 Слайд 'Хочется автономности' с проблемой и вариантами
-- [ ] #3 Слайд 'Подходы' со сравнением SDD и Ralph loop
-- [ ] #4 Слайд 'Оригинальный Ralph' со схемой работы и ссылками
-- [ ] #5 Слайд 'Backlog + Ralph' с компонентами и мотивацией
-- [ ] #6 Слайд 'Анатомия ralph.sh' с псевдокодом или блок-схемой
-- [ ] #7 Демо-слайд с крупным DEMO и списком примеров
-- [ ] #8 Скрипт запускается без ошибок и генерирует .pptx файл
+- [x] #1 Слайд-разделитель Акт 2 с заголовком, визуально отличается от контентных
+- [x] #2 Слайд 'Хочется автономности' с проблемой и вариантами
+- [x] #3 Слайд 'Подходы' со сравнением SDD и Ralph loop
+- [x] #4 Слайд 'Оригинальный Ralph' со схемой работы и ссылками
+- [x] #5 Слайд 'Backlog + Ralph' с компонентами и мотивацией
+- [x] #6 Слайд 'Анатомия ralph.sh' с псевдокодом или блок-схемой
+- [x] #7 Демо-слайд с крупным DEMO и списком примеров
+- [x] #8 Скрипт запускается без ошибок и генерирует .pptx файл
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -103,4 +104,8 @@ dependencies:
   • Продолжение разработки игры с новыми тасками
   • Создание epub-читалки по описанию
   • Создание этой презентации
+
+Commit: `8e2386b` - task-3: Act 2 slides — Autonomy
+
+Implemented 7 slides for Act 2 (Autonomy): divider slide, YOLO/Open Code variants, SDD vs Ralph comparison, original Ralph flow, Backlog+Ralph components grid, ralph.sh pseudocode, and DEMO slide. Fixed flow diagram overflow on slide 11 (reduced box width from 1.6 to 1.5). All slides follow Ocean Gradient theme and existing patterns.
 <!-- SECTION:NOTES:END -->
