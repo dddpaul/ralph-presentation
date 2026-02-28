@@ -1,10 +1,11 @@
 ---
 id: TASK-4
 title: 'Act 3: Security + Conclusions + Links (6 slides)'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-02-28 15:38'
-updated_date: '2026-02-28 15:44'
+updated_date: '2026-02-28 16:06'
 labels: []
 dependencies:
   - TASK-3
@@ -18,13 +19,13 @@ dependencies:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Слайд-разделитель Акт 3 с заголовком, визуально отличается от контентных
-- [ ] #2 Слайд 'Три уровня защиты' с тремя уровнями и визуалом
-- [ ] #3 Слайд 'Devcontainer' с компонентами и сутью изоляции
-- [ ] #4 Демо-слайд с крупным DEMO и примером devcontainer
-- [ ] #5 Слайд 'Итоги' с двумя столбцами минусы/плюсы
-- [ ] #6 Слайд 'Ссылки' со всеми 5 ссылками
-- [ ] #7 Скрипт запускается без ошибок и генерирует финальный .pptx с 20 слайдами
+- [x] #1 Слайд-разделитель Акт 3 с заголовком, визуально отличается от контентных
+- [x] #2 Слайд 'Три уровня защиты' с тремя уровнями и визуалом
+- [x] #3 Слайд 'Devcontainer' с компонентами и сутью изоляции
+- [x] #4 Демо-слайд с крупным DEMO и примером devcontainer
+- [x] #5 Слайд 'Итоги' с двумя столбцами минусы/плюсы
+- [x] #6 Слайд 'Ссылки' со всеми 5 ссылками
+- [x] #7 Скрипт запускается без ошибок и генерирует финальный .pptx с 20 слайдами
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -95,4 +96,8 @@ dependencies:
   • Backlog Ralph Loop — github.com/dddpaul/ralph
   • Dev Containers — containers.dev
   • Ralph idea — ghuntley.com/ralph
+
+Commit: `09f5693` - task-4: Act 3 slides — Security, Conclusions, Links
+
+Implemented 6 slides for Act 3: divider (slide 15), three security levels (slide 16), devcontainer details (slide 17), demo placeholder (slide 18), pros/cons summary (slide 19), links (slide 20). All 20 slides generate correctly. Consistent Ocean Gradient theme throughout.
 <!-- SECTION:NOTES:END -->
