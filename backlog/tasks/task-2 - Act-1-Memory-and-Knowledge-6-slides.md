@@ -1,10 +1,11 @@
 ---
 id: TASK-2
 title: 'Act 1: Memory and Knowledge (6 slides)'
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-02-28 15:38'
-updated_date: '2026-02-28 15:44'
+updated_date: '2026-02-28 15:57'
 labels: []
 dependencies:
   - TASK-1
@@ -18,13 +19,13 @@ dependencies:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Слайд-разделитель Акт 1 с заголовком, визуально отличается от контентных (другой фон)
-- [ ] #2 Слайд 'Промпты ценнее кода' с тезисами о ценности контекста
-- [ ] #3 Слайд 'Наивный подход' с цепочкой файлов и выводом о замусоривании
-- [ ] #4 Слайд 'Ландшафт решений' с 4 инструментами и краткими характеристиками
-- [ ] #5 Слайд 'Backlog.md' с описанием CLI+MCP и ключевым правилом
-- [ ] #6 Демо-слайд с крупным DEMO и списком показа
-- [ ] #7 Скрипт запускается без ошибок и генерирует .pptx файл
+- [x] #1 Слайд-разделитель Акт 1 с заголовком, визуально отличается от контентных (другой фон)
+- [x] #2 Слайд 'Промпты ценнее кода' с тезисами о ценности контекста
+- [x] #3 Слайд 'Наивный подход' с цепочкой файлов и выводом о замусоривании
+- [x] #4 Слайд 'Ландшафт решений' с 4 инструментами и краткими характеристиками
+- [x] #5 Слайд 'Backlog.md' с описанием CLI+MCP и ключевым правилом
+- [x] #6 Демо-слайд с крупным DEMO и списком показа
+- [x] #7 Скрипт запускается без ошибок и генерирует .pptx файл
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -78,4 +79,8 @@ dependencies:
   • Создание задачи через CLI
   • Жизненный цикл: To Do → In Progress → Done
   • Explore: агент читает backlog doc
+
+Commit: `0f4ae49` - task-2: Act 1 slides — Memory and Knowledge
+
+Implemented 6 slides for Act 1 (Memory and Knowledge): divider slide with dark primary background, 'Промпты ценнее кода' with bullet points, 'Наивный подход' with file chain visualization, 'Ландшафт решений' with tool cards, 'Backlog.md' with directory structure, DEMO slide. Files: generate-slides.js.
 <!-- SECTION:NOTES:END -->
