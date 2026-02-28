@@ -1166,6 +1166,531 @@ slide14.addText([
 });
 
 // =============================================================================
+// Slide 15 — Act 3 Divider: «Безопасность»
+// =============================================================================
+const slide15 = pres.addSlide();
+slide15.background = { color: THEME.accent };
+
+// Top accent bar
+slide15.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 10, h: 0.06,
+  fill: { color: THEME.secondary },
+});
+
+// Act number
+slide15.addText("Акт 3", {
+  x: 1, y: 1.6, w: 8, h: 0.8,
+  fontFace: FONTS.body,
+  fontSize: 20,
+  color: THEME.secondary,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Main title
+slide15.addText("Безопасность", {
+  x: 1, y: 2.2, w: 8, h: 1.4,
+  fontFace: FONTS.header,
+  fontSize: 44,
+  bold: true,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Decorative bottom bar
+slide15.addShape(pres.shapes.RECTANGLE, {
+  x: 3.5, y: 3.8, w: 3, h: 0.04,
+  fill: { color: THEME.secondary },
+});
+
+// =============================================================================
+// Slide 16 — «Безопасность: три уровня защиты»
+// =============================================================================
+const slide16 = pres.addSlide();
+slide16.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide16.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide16.addText("Безопасность: три уровня защиты", {
+  x: 0.7, y: 0.3, w: 8.6, h: 0.7,
+  fontFace: FONTS.header,
+  fontSize: 32,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Three layers as stacked bars (bottom to top = level 1 to level 3)
+const layerW = 8.6;
+const layerH = 1.25;
+const layerGap = 0.15;
+const layerStartY = 1.2;
+const layers = [
+  {
+    level: "3",
+    title: "Devcontainer (Docker)",
+    color: THEME.primary,
+    items: "Полная изоляция на уровне контейнера · Спецификация вокруг Dockerfile\nРаботает на разных ОС и runtime · Поддержка в IDE",
+  },
+  {
+    level: "2",
+    title: "Sandboxing приложения",
+    color: THEME.secondary,
+    items: "Ограничения на bash tool, агент спрашивает разрешение\nНа macOS из коробки, на Linux нет · Скрипты в общем user namespace",
+  },
+  {
+    level: "1",
+    title: "Alignment модели",
+    color: THEME.textMuted,
+    items: "Claude не сразу «поймёт» опасный запрос\nЛегко обходится — ненадёжный уровень",
+  },
+];
+
+layers.forEach((layer, i) => {
+  const ly = layerStartY + i * (layerH + layerGap);
+
+  // Layer background
+  slide16.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: ly, w: layerW, h: layerH,
+    fill: { color: THEME.white },
+    shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+  });
+
+  // Left color accent
+  slide16.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: ly, w: 0.08, h: layerH,
+    fill: { color: layer.color },
+  });
+
+  // Level badge
+  slide16.addShape(pres.shapes.RECTANGLE, {
+    x: 1.0, y: ly + 0.15, w: 0.6, h: 0.4,
+    fill: { color: layer.color },
+  });
+  slide16.addText(layer.level, {
+    x: 1.0, y: ly + 0.15, w: 0.6, h: 0.4,
+    fontFace: FONTS.body,
+    fontSize: 16,
+    bold: true,
+    color: THEME.white,
+    align: "center",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // Layer title
+  slide16.addText(layer.title, {
+    x: 1.8, y: ly + 0.1, w: 7.3, h: 0.4,
+    fontFace: FONTS.body,
+    fontSize: 16,
+    bold: true,
+    color: THEME.accent,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // Layer details
+  slide16.addText(layer.items, {
+    x: 1.8, y: ly + 0.5, w: 7.3, h: layerH - 0.6,
+    fontFace: FONTS.body,
+    fontSize: 12,
+    color: THEME.textMuted,
+    align: "left",
+    valign: "top",
+    margin: 0,
+  });
+});
+
+// =============================================================================
+// Slide 17 — «Devcontainer: как это работает»
+// =============================================================================
+const slide17 = pres.addSlide();
+slide17.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide17.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide17.addText("Devcontainer: как это работает", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 32,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Three component cards
+const dcComponents = [
+  {
+    name: "devcontainer.json",
+    desc: "Конфигурация контейнера — extensions, mounts, env vars, ports",
+  },
+  {
+    name: "Dockerfile",
+    desc: "Образ со всеми зависимостями — Node.js, Claude Code, zsh, git-delta",
+  },
+  {
+    name: "init-firewall.sh",
+    desc: "iptables для ограничения сети — NET_ADMIN, NET_RAW capabilities",
+  },
+];
+
+const dcCardStartY = 1.5;
+const dcCardH = 0.85;
+const dcCardGap = 0.15;
+
+dcComponents.forEach((comp, i) => {
+  const cy = dcCardStartY + i * (dcCardH + dcCardGap);
+
+  // Card background
+  slide17.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: cy, w: 8.6, h: dcCardH,
+    fill: { color: THEME.white },
+    shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+  });
+
+  // Left accent
+  slide17.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: cy, w: 0.06, h: dcCardH,
+    fill: { color: THEME.secondary },
+  });
+
+  // Component name
+  slide17.addText(comp.name, {
+    x: 1.0, y: cy, w: 3.0, h: dcCardH,
+    fontFace: "Consolas",
+    fontSize: 15,
+    bold: true,
+    color: THEME.accent,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // Component description
+  slide17.addText(comp.desc, {
+    x: 4.0, y: cy, w: 5.1, h: dcCardH,
+    fontFace: FONTS.body,
+    fontSize: 14,
+    color: THEME.textMuted,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+});
+
+// Key insight callout
+slide17.addShape(pres.shapes.RECTANGLE, {
+  x: 0.7, y: 4.2, w: 8.6, h: 0.9,
+  fill: { color: THEME.accent },
+});
+slide17.addText("Агент работает с полными правами (--dangerously-skip-permissions),\nно полностью изолирован от хоста", {
+  x: 0.7, y: 4.2, w: 8.6, h: 0.9,
+  fontFace: FONTS.body,
+  fontSize: 16,
+  bold: true,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Link
+slide17.addText("containers.dev", {
+  x: 0.7, y: 5.2, w: 8.6, h: 0.3,
+  fontFace: FONTS.body,
+  fontSize: 12,
+  color: THEME.textMuted,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+  hyperlink: { url: "https://containers.dev" },
+});
+
+// =============================================================================
+// Slide 18 — DEMO «Ralph Loop + Devcontainer»
+// =============================================================================
+const slide18 = pres.addSlide();
+slide18.background = { color: THEME.secondary };
+
+// Top accent bar
+slide18.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 10, h: 0.06,
+  fill: { color: THEME.primary },
+});
+
+// DEMO label
+slide18.addText("DEMO", {
+  x: 1, y: 1.2, w: 8, h: 1.4,
+  fontFace: FONTS.header,
+  fontSize: 72,
+  bold: true,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Subtitle
+slide18.addText("Ralph Loop + Devcontainer", {
+  x: 1, y: 2.6, w: 8, h: 0.7,
+  fontFace: FONTS.header,
+  fontSize: 24,
+  color: "8EACBF",
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Demo command
+slide18.addShape(pres.shapes.RECTANGLE, {
+  x: 2, y: 3.6, w: 6, h: 0.7,
+  fill: { color: THEME.accent },
+});
+slide18.addText("./ralph.sh --devcontainer", {
+  x: 2, y: 3.6, w: 6, h: 0.7,
+  fontFace: "Consolas",
+  fontSize: 18,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Project note
+slide18.addText("на проекте task-tracker", {
+  x: 2, y: 4.4, w: 6, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 14,
+  color: "8EACBF",
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// =============================================================================
+// Slide 19 — «Итоги»
+// =============================================================================
+const slide19 = pres.addSlide();
+slide19.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide19.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide19.addText("Итоги", {
+  x: 0.7, y: 0.3, w: 8.6, h: 0.7,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Two-column layout
+const prosConsColW = 4.1;
+const prosConsColH = 4.0;
+const prosConsTopY = 1.2;
+const prosConsLeftX = 0.7;
+const prosConsRightX = 5.2;
+
+// Left column — Минусы
+slide19.addShape(pres.shapes.RECTANGLE, {
+  x: prosConsLeftX, y: prosConsTopY, w: prosConsColW, h: prosConsColH,
+  fill: { color: THEME.white },
+  shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+});
+
+// Red top bar for cons
+slide19.addShape(pres.shapes.RECTANGLE, {
+  x: prosConsLeftX, y: prosConsTopY, w: prosConsColW, h: 0.06,
+  fill: { color: "C53030" },
+});
+
+slide19.addText("Минусы", {
+  x: prosConsLeftX + 0.2, y: prosConsTopY + 0.15, w: prosConsColW - 0.4, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 18,
+  bold: true,
+  color: "C53030",
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+slide19.addText([
+  { text: "Объём тулинга и вариаций зашкаливает", options: { bullet: true, breakLine: true } },
+  { text: "Настройка CLAUDE.md — пробы и ошибки", options: { bullet: true, breakLine: true } },
+  { text: "В автономе агент может зависнуть", options: { bullet: true, breakLine: true } },
+  { text: "Devcontainer: отдельный Dockerfile под каждый стек", options: { bullet: true, breakLine: true } },
+  { text: "Не для параллельной разработки (локальные таски, git flow)", options: { bullet: true } },
+], {
+  x: prosConsLeftX + 0.2, y: prosConsTopY + 0.7, w: prosConsColW - 0.4, h: prosConsColH - 0.9,
+  fontFace: FONTS.body,
+  fontSize: 13,
+  color: THEME.textDark,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 8,
+  bullet: { color: "C53030" },
+});
+
+// Right column — Плюсы
+slide19.addShape(pres.shapes.RECTANGLE, {
+  x: prosConsRightX, y: prosConsTopY, w: prosConsColW, h: prosConsColH,
+  fill: { color: THEME.white },
+  shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+});
+
+// Green top bar for pros
+slide19.addShape(pres.shapes.RECTANGLE, {
+  x: prosConsRightX, y: prosConsTopY, w: prosConsColW, h: 0.06,
+  fill: { color: "2F855A" },
+});
+
+slide19.addText("Плюсы", {
+  x: prosConsRightX + 0.2, y: prosConsTopY + 0.15, w: prosConsColW - 0.4, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 18,
+  bold: true,
+  color: "2F855A",
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+slide19.addText([
+  { text: "Рабочие решения для автономной и безопасной разработки", options: { bullet: true, breakLine: true } },
+  { text: "Тиражируемость: Claude, Codex, Gemini", options: { bullet: true, breakLine: true } },
+  { text: "Полный контроль и контекст в одном месте", options: { bullet: true, breakLine: true } },
+  { text: "Универсальность: код, презентации, анализ", options: { bullet: true, breakLine: true } },
+  { text: "Шаринг через git", options: { bullet: true, breakLine: true } },
+  { text: "Чем круче модель — тем меньше тулинга", options: { bullet: true } },
+], {
+  x: prosConsRightX + 0.2, y: prosConsTopY + 0.7, w: prosConsColW - 0.4, h: prosConsColH - 0.9,
+  fontFace: FONTS.body,
+  fontSize: 13,
+  color: THEME.textDark,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 8,
+  bullet: { color: "2F855A" },
+});
+
+// =============================================================================
+// Slide 20 — «Ссылки»
+// =============================================================================
+const slide20 = pres.addSlide();
+slide20.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide20.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide20.addText("Ссылки", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Links as styled cards
+const links = [
+  { name: "Backlog.md", url: "https://github.com/MrLesk/Backlog.md", desc: "CLI + MCP тулинг для задач в Markdown" },
+  { name: "Ralph (оригинал)", url: "https://github.com/snarktank/ralph", desc: "Оригинальный Ralph loop от snarktank" },
+  { name: "Backlog Ralph Loop", url: "https://github.com/dddpaul/ralph", desc: "Форк с интеграцией Backlog.md и devcontainer" },
+  { name: "Dev Containers", url: "https://containers.dev", desc: "Спецификация Development Containers" },
+  { name: "Ralph idea", url: "https://ghuntley.com/ralph", desc: "Идея Ralph — clean agent per task" },
+];
+
+const linkCardStartY = 1.5;
+const linkCardH = 0.7;
+const linkCardGap = 0.12;
+
+links.forEach((link, i) => {
+  const ly = linkCardStartY + i * (linkCardH + linkCardGap);
+
+  // Card background
+  slide20.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: ly, w: 8.6, h: linkCardH,
+    fill: { color: THEME.white },
+    shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+  });
+
+  // Left accent
+  slide20.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: ly, w: 0.06, h: linkCardH,
+    fill: { color: THEME.secondary },
+  });
+
+  // Link name
+  slide20.addText(link.name, {
+    x: 1.0, y: ly, w: 3.0, h: linkCardH,
+    fontFace: FONTS.body,
+    fontSize: 16,
+    bold: true,
+    color: THEME.accent,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // Description
+  slide20.addText(link.desc, {
+    x: 4.0, y: ly, w: 3.6, h: linkCardH,
+    fontFace: FONTS.body,
+    fontSize: 13,
+    color: THEME.textMuted,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // URL (clickable)
+  slide20.addText(link.url.replace("https://", ""), {
+    x: 7.6, y: ly, w: 1.6, h: linkCardH,
+    fontFace: FONTS.body,
+    fontSize: 10,
+    color: THEME.primary,
+    align: "right",
+    valign: "middle",
+    margin: 0,
+    hyperlink: { url: link.url },
+  });
+});
+
+// =============================================================================
 // Save
 // =============================================================================
 pres.writeFile({ fileName: "presentation.pptx" }).then(() => {
