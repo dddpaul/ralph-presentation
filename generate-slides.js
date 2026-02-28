@@ -567,6 +567,605 @@ slide7.addText([
 });
 
 // =============================================================================
+// Slide 8 — Act 2 Divider: «Автономность»
+// =============================================================================
+const slide8 = pres.addSlide();
+slide8.background = { color: THEME.primary };
+
+// Top accent bar
+slide8.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 10, h: 0.06,
+  fill: { color: THEME.secondary },
+});
+
+// Act number
+slide8.addText("Акт 2", {
+  x: 1, y: 1.6, w: 8, h: 0.8,
+  fontFace: FONTS.body,
+  fontSize: 20,
+  color: THEME.secondary,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Main title
+slide8.addText("Автономность", {
+  x: 1, y: 2.2, w: 8, h: 1.4,
+  fontFace: FONTS.header,
+  fontSize: 44,
+  bold: true,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Decorative bottom bar
+slide8.addShape(pres.shapes.RECTANGLE, {
+  x: 3.5, y: 3.8, w: 3, h: 0.04,
+  fill: { color: THEME.secondary },
+});
+
+// =============================================================================
+// Slide 9 — «Хочется автономности»
+// =============================================================================
+const slide9 = pres.addSlide();
+slide9.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide9.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide9.addText("Хочется автономности", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Goal statement
+slide9.addText("Цель: запустить из консоли, уйти, вернуться к результату", {
+  x: 0.7, y: 1.4, w: 8.6, h: 0.6,
+  fontFace: FONTS.body,
+  fontSize: 18,
+  italic: true,
+  color: THEME.primary,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Variant cards
+const variants = [
+  { name: "Claude Code + YOLO mode", desc: "--dangerously-skip-permissions\nНе спрашивает разрешений, но нужна обвязка" },
+  { name: "Open Code (open source)", desc: "Полностью открытый, без вопросов\nТоже нужна обвязка — задачи, память, прогресс" },
+];
+
+const varCardY = 2.3;
+const varCardH = 1.1;
+const varCardGap = 0.2;
+
+variants.forEach((v, i) => {
+  const y = varCardY + i * (varCardH + varCardGap);
+
+  // Card background
+  slide9.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: y, w: 8.6, h: varCardH,
+    fill: { color: THEME.white },
+    shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+  });
+
+  // Left accent on card
+  slide9.addShape(pres.shapes.RECTANGLE, {
+    x: 0.7, y: y, w: 0.06, h: varCardH,
+    fill: { color: THEME.secondary },
+  });
+
+  // Variant name
+  slide9.addText(v.name, {
+    x: 1.0, y: y + 0.1, w: 3.2, h: 0.5,
+    fontFace: FONTS.body,
+    fontSize: 16,
+    bold: true,
+    color: THEME.accent,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // Variant description
+  slide9.addText(v.desc, {
+    x: 4.2, y: y + 0.1, w: 4.9, h: varCardH - 0.2,
+    fontFace: FONTS.body,
+    fontSize: 14,
+    color: THEME.textMuted,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+});
+
+// Problem callout
+slide9.addShape(pres.shapes.RECTANGLE, {
+  x: 0.7, y: 4.2, w: 8.6, h: 0.9,
+  fill: { color: THEME.accent },
+});
+slide9.addText("Проблема: агенту нужна обвязка — задачи, память, контроль прогресса", {
+  x: 0.7, y: 4.2, w: 8.6, h: 0.9,
+  fontFace: FONTS.body,
+  fontSize: 16,
+  bold: true,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// =============================================================================
+// Slide 10 — «Подходы к автономности»
+// =============================================================================
+const slide10 = pres.addSlide();
+slide10.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide10.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide10.addText("Подходы к автономности", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Two-column comparison
+const colW = 4.0;
+const colLeftX = 0.7;
+const colRightX = 5.3;
+const colTopY = 1.5;
+const colH = 3.5;
+
+// Left column — SDD / spec-kit
+slide10.addShape(pres.shapes.RECTANGLE, {
+  x: colLeftX, y: colTopY, w: colW, h: colH,
+  fill: { color: THEME.white },
+  shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+});
+
+slide10.addShape(pres.shapes.RECTANGLE, {
+  x: colLeftX, y: colTopY, w: colW, h: 0.06,
+  fill: { color: THEME.secondary },
+});
+
+slide10.addText("SDD / spec-kit", {
+  x: colLeftX + 0.2, y: colTopY + 0.2, w: colW - 0.4, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 18,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+slide10.addText([
+  { text: "Спецификация → Планирование → Имплементация", options: { bullet: true, breakLine: true } },
+  { text: "Форсит правильный подход", options: { bullet: true, breakLine: true } },
+  { text: "github.com/github/spec-kit", options: { bullet: true, breakLine: true } },
+  { text: "Один агент на всю задачу — контекст растёт", options: { bullet: true } },
+], {
+  x: colLeftX + 0.2, y: colTopY + 0.8, w: colW - 0.4, h: 2.5,
+  fontFace: FONTS.body,
+  fontSize: 14,
+  color: THEME.textDark,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 8,
+  bullet: { color: THEME.secondary },
+});
+
+// Right column — Ralph loop
+slide10.addShape(pres.shapes.RECTANGLE, {
+  x: colRightX, y: colTopY, w: colW, h: colH,
+  fill: { color: THEME.white },
+  shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+});
+
+slide10.addShape(pres.shapes.RECTANGLE, {
+  x: colRightX, y: colTopY, w: colW, h: 0.06,
+  fill: { color: THEME.primary },
+});
+
+slide10.addText("Ralph loop", {
+  x: colRightX + 0.2, y: colTopY + 0.2, w: colW - 0.4, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 18,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+slide10.addText([
+  { text: "Bash-цикл, один агент на одну задачу", options: { bullet: true, breakLine: true } },
+  { text: "Чистый контекст каждый раз", options: { bullet: true, breakLine: true } },
+  { text: "ghuntley.com/ralph", options: { bullet: true, breakLine: true } },
+  { text: "Ключевой принцип: clean agent per task", options: { bullet: true } },
+], {
+  x: colRightX + 0.2, y: colTopY + 0.8, w: colW - 0.4, h: 2.5,
+  fontFace: FONTS.body,
+  fontSize: 14,
+  color: THEME.textDark,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 8,
+  bullet: { color: THEME.primary },
+});
+
+// =============================================================================
+// Slide 11 — «Оригинальный Ralph»
+// =============================================================================
+const slide11 = pres.addSlide();
+slide11.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide11.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide11.addText("Оригинальный Ralph", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Flow diagram: boxes with arrows showing the cycle
+const flowY = 1.5;
+const flowBoxW = 1.5;
+const flowBoxH = 0.55;
+const flowArrowW = 0.35;
+const flowSteps = ["Старт", "Берёт задачу", "Выполняет", "Статус", "Умирает"];
+let flowX = 0.7;
+
+flowSteps.forEach((step, i) => {
+  if (i > 0) {
+    slide11.addText("→", {
+      x: flowX, y: flowY, w: flowArrowW, h: flowBoxH,
+      fontFace: FONTS.body,
+      fontSize: 18,
+      color: THEME.secondary,
+      align: "center",
+      valign: "middle",
+      margin: 0,
+    });
+    flowX += flowArrowW;
+  }
+  slide11.addShape(pres.shapes.RECTANGLE, {
+    x: flowX, y: flowY, w: flowBoxW, h: flowBoxH,
+    fill: { color: THEME.white },
+    line: { color: THEME.primary, width: 1.5 },
+  });
+  slide11.addText(step, {
+    x: flowX, y: flowY, w: flowBoxW, h: flowBoxH,
+    fontFace: FONTS.body,
+    fontSize: 12,
+    bold: true,
+    color: THEME.accent,
+    align: "center",
+    valign: "middle",
+    margin: 0,
+  });
+  flowX += flowBoxW;
+});
+
+// Bullet points below
+slide11.addText([
+  { text: "PRD в JSON-формате с задачами и статусами", options: { bullet: true, breakLine: true } },
+  { text: "Цикл запускает нового агента с чистым контекстом", options: { bullet: true, breakLine: true } },
+  { text: "Из коробки: скрипт, скилы для PRD, CLAUDE.md", options: { bullet: true, breakLine: true } },
+  { text: "progress.txt — простой трекинг прогресса", options: { bullet: true, breakLine: true } },
+  { text: "Плагин Ralph Wiggum нарушает принцип — работает в диалоговом режиме", options: { bullet: true } },
+], {
+  x: 0.7, y: 2.3, w: 8.6, h: 2.5,
+  fontFace: FONTS.body,
+  fontSize: 16,
+  color: THEME.textDark,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 8,
+  bullet: { color: THEME.primary },
+});
+
+// Links at bottom
+slide11.addText("github.com/snarktank/ralph  ·  ghuntley.com/ralph", {
+  x: 0.7, y: 5.0, w: 8.6, h: 0.4,
+  fontFace: FONTS.body,
+  fontSize: 12,
+  color: THEME.textMuted,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// =============================================================================
+// Slide 12 — «Backlog + Ralph = Backlog Ralph Loop»
+// =============================================================================
+const slide12 = pres.addSlide();
+slide12.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide12.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide12.addText("Backlog + Ralph", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Motivation
+slide12.addText("Зачем кастомайзить progress.txt, если есть Backlog.md?", {
+  x: 0.7, y: 1.3, w: 8.6, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 16,
+  italic: true,
+  color: THEME.primary,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Components as a 2x2 grid of cards
+const components = [
+  { name: "ralph.sh", desc: "Основной агентский цикл — запуск, проверка, остановка" },
+  { name: "CLAUDE.md", desc: "Инструкции: lifecycle, правила, code review" },
+  { name: "skills/", desc: "ralph-init, ralph-prd, ralph-backlog" },
+  { name: ".devcontainer/", desc: "Контейнер для безопасного запуска" },
+];
+
+const gridColW = 4.1;
+const gridRowH = 1.1;
+const gridGap = 0.2;
+const gridStartX = 0.7;
+const gridStartY = 2.1;
+
+components.forEach((comp, i) => {
+  const col = i % 2;
+  const row = Math.floor(i / 2);
+  const gx = gridStartX + col * (gridColW + gridGap);
+  const gy = gridStartY + row * (gridRowH + gridGap);
+
+  // Card background
+  slide12.addShape(pres.shapes.RECTANGLE, {
+    x: gx, y: gy, w: gridColW, h: gridRowH,
+    fill: { color: THEME.white },
+    shadow: { type: "outer", color: "000000", blur: 4, offset: 1, angle: 135, opacity: 0.08 },
+  });
+
+  // Left accent
+  slide12.addShape(pres.shapes.RECTANGLE, {
+    x: gx, y: gy, w: 0.06, h: gridRowH,
+    fill: { color: THEME.secondary },
+  });
+
+  // Component name
+  slide12.addText(comp.name, {
+    x: gx + 0.2, y: gy + 0.1, w: gridColW - 0.4, h: 0.4,
+    fontFace: "Consolas",
+    fontSize: 15,
+    bold: true,
+    color: THEME.accent,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  // Component description
+  slide12.addText(comp.desc, {
+    x: gx + 0.2, y: gy + 0.5, w: gridColW - 0.4, h: 0.5,
+    fontFace: FONTS.body,
+    fontSize: 13,
+    color: THEME.textMuted,
+    align: "left",
+    valign: "top",
+    margin: 0,
+  });
+});
+
+// Link at bottom
+slide12.addText("github.com/dddpaul/ralph", {
+  x: 0.7, y: 5.0, w: 8.6, h: 0.4,
+  fontFace: FONTS.body,
+  fontSize: 12,
+  color: THEME.textMuted,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+  hyperlink: { url: "https://github.com/dddpaul/ralph" },
+});
+
+// =============================================================================
+// Slide 13 — «Анатомия ralph.sh»
+// =============================================================================
+const slide13 = pres.addSlide();
+slide13.background = { color: THEME.lightBg };
+
+// Left accent bar
+slide13.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 0.08, h: 5.625,
+  fill: { color: THEME.primary },
+});
+
+// Title
+slide13.addText("Анатомия ralph.sh", {
+  x: 0.7, y: 0.4, w: 8.6, h: 0.8,
+  fontFace: FONTS.header,
+  fontSize: 36,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+// Pseudocode block
+slide13.addShape(pres.shapes.RECTANGLE, {
+  x: 0.7, y: 1.4, w: 5.6, h: 3.0,
+  fill: { color: THEME.accent },
+});
+
+slide13.addText([
+  { text: "for i in 1..MAX_ITERATIONS:", options: { breakLine: true } },
+  { text: "  todos = backlog task list -s 'To Do'", options: { breakLine: true } },
+  { text: "  if no todos → exit 'All done!'", options: { breakLine: true } },
+  { text: "", options: { breakLine: true } },
+  { text: "  prompt = 'MODE: autonomous'", options: { breakLine: true } },
+  { text: "  run claude --skip-permissions", options: { breakLine: true } },
+  { text: "", options: { breakLine: true } },
+  { text: "  if '<promise>COMPLETE</promise>'", options: { breakLine: true } },
+  { text: "    → exit", options: { breakLine: true } },
+  { text: "done", options: {} },
+], {
+  x: 0.9, y: 1.5, w: 5.2, h: 2.8,
+  fontFace: "Consolas",
+  fontSize: 13,
+  color: THEME.white,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 2,
+});
+
+// Options panel on the right
+slide13.addText("Опции", {
+  x: 6.6, y: 1.4, w: 2.9, h: 0.5,
+  fontFace: FONTS.body,
+  fontSize: 16,
+  bold: true,
+  color: THEME.accent,
+  align: "left",
+  valign: "middle",
+  margin: 0,
+});
+
+const options = [
+  { flag: "--tool", desc: "amp | claude" },
+  { flag: "--model", desc: "claude-opus-4-6" },
+  { flag: "--devcontainer", desc: "запуск в контейнере" },
+];
+
+options.forEach((opt, i) => {
+  const oy = 2.0 + i * 0.7;
+
+  slide13.addText(opt.flag, {
+    x: 6.6, y: oy, w: 2.9, h: 0.3,
+    fontFace: "Consolas",
+    fontSize: 13,
+    bold: true,
+    color: THEME.primary,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+
+  slide13.addText(opt.desc, {
+    x: 6.6, y: oy + 0.3, w: 2.9, h: 0.3,
+    fontFace: FONTS.body,
+    fontSize: 12,
+    color: THEME.textMuted,
+    align: "left",
+    valign: "middle",
+    margin: 0,
+  });
+});
+
+// =============================================================================
+// Slide 14 — DEMO «Ralph Loop»
+// =============================================================================
+const slide14 = pres.addSlide();
+slide14.background = { color: THEME.secondary };
+
+// Top accent bar
+slide14.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 10, h: 0.06,
+  fill: { color: THEME.primary },
+});
+
+// DEMO label
+slide14.addText("DEMO", {
+  x: 1, y: 1.2, w: 8, h: 1.4,
+  fontFace: FONTS.header,
+  fontSize: 72,
+  bold: true,
+  color: THEME.white,
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Subtitle
+slide14.addText("Ralph Loop в действии", {
+  x: 1, y: 2.6, w: 8, h: 0.7,
+  fontFace: FONTS.header,
+  fontSize: 24,
+  color: "8EACBF",
+  align: "center",
+  valign: "middle",
+  margin: 0,
+});
+
+// Demo items
+slide14.addText([
+  { text: "Продолжение разработки игры с новыми тасками", options: { bullet: true, breakLine: true } },
+  { text: "Создание epub-читалки по описанию", options: { bullet: true, breakLine: true } },
+  { text: "Создание этой презентации", options: { bullet: true } },
+], {
+  x: 2, y: 3.5, w: 6, h: 1.6,
+  fontFace: FONTS.body,
+  fontSize: 16,
+  color: THEME.white,
+  align: "left",
+  valign: "top",
+  margin: 0,
+  paraSpaceAfter: 8,
+  bullet: { color: "8EACBF" },
+});
+
+// =============================================================================
 // Save
 // =============================================================================
 pres.writeFile({ fileName: "presentation.pptx" }).then(() => {
