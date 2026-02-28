@@ -1,10 +1,11 @@
 ---
 id: TASK-1
 title: Setup pptx generation script + title slide
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-02-28 15:37'
-updated_date: '2026-02-28 15:42'
+updated_date: '2026-02-28 15:53'
 labels: []
 dependencies: []
 ---
@@ -17,11 +18,11 @@ dependencies: []
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Файл generate-slides.js создан в корне проекта
-- [ ] #2 PptxGenJS установлен (package.json + node_modules)
-- [ ] #3 Тема Ocean Gradient применена: Primary 065A82, Secondary 1C7293, Accent 21295C
-- [ ] #4 Титульный слайд содержит заголовок и подзаголовок
-- [ ] #5 Скрипт запускается без ошибок и генерирует .pptx файл
+- [x] #1 Файл generate-slides.js создан в корне проекта
+- [x] #2 PptxGenJS установлен (package.json + node_modules)
+- [x] #3 Тема Ocean Gradient применена: Primary 065A82, Secondary 1C7293, Accent 21295C
+- [x] #4 Титульный слайд содержит заголовок и подзаголовок
+- [x] #5 Скрипт запускается без ошибок и генерирует .pptx файл
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -60,4 +61,8 @@ dependencies: []
 - Фон: Secondary (1C7293) или другой отличающийся
 - Крупная надпись DEMO по центру, 60-72pt bold
 - Под ней — краткий список пунктов показа
+
+Commit: `912174a` - task-1: PptxGenJS slide generation script with title slide
+
+Implemented PptxGenJS slide generation script with Ocean Gradient theme (Primary 065A82, Secondary 1C7293, Accent 21295C). Title slide includes title, subtitle, description, author name, and decorative elements (top bar, left accent bar, bottom bar). Files: generate-slides.js, package.json, package-lock.json.
 <!-- SECTION:NOTES:END -->
