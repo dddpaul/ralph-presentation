@@ -1,6 +1,7 @@
 ###
-### Stage 1: No language runtime needed (Markdown project)
+### Stage 1: Language Runtime
 ###
+FROM python:3.12 AS python-runtime
 
 ###
 ### Stage 2: DevContainer
@@ -35,6 +36,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   wget \
   ca-certificates \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ---- Language Runtime (from multi-stage) ----
+COPY --from=python-runtime /usr/local /usr/local
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
 # Ensure default node user has access to /usr/local/share
 RUN mkdir -p /usr/local/share/npm-global \
